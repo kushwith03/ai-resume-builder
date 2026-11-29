@@ -1,12 +1,32 @@
 {
   "name": "resume_frontend",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "InstaResume — AI-powered ATS resume generator built with React, React Hook Form, @react-pdf/renderer, Tailwind CSS, Express, MongoDB, and Google Gemini AI.",
+  "homepage": "https://ai-resume-builder-sigma-jet.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kushwith03/ai-resume-builder.git"
+  },
+  "keywords": [
+    "react",
+    "vite",
+    "tailwindcss",
+    "react-hook-form",
+    "react-pdf",
+    "gemini-ai",
+    "nodejs",
+    "express",
+    "mongodb",
+    "ats-resume"
+  ],
+  "author": "R Khushwith Kumar",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "test": "node --test tests/*.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -3,9 +3,9 @@ import "daisyui";
 import { FaFilePdf } from "react-icons/fa";
 import { PDFDownloadLink } from "@react-pdf/renderer";
 import ResumePDF from "./ResumePDF";
-import { formatUrl, getInferredLabel, normalizeUrl } from "../utils/resumeHelpers";
+import { formatUrl, normalizeUrl } from "../utils/resumeHelpers";
 
-const Resume = memo(({ data, hideDownload = false, previewMode = false }) => {
+const Resume = memo(function Resume({ data, hideDownload = false, previewMode: _previewMode = false }) {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -234,7 +234,7 @@ const Resume = memo(({ data, hideDownload = false, previewMode = false }) => {
               fileName={`${data.personalInformation?.fullName || 'Resume'}.pdf`}
               className="btn btn-primary btn-wide shadow-xl relative z-[70]"
             >
-              {({ loading, error }) => (
+              {({ loading }) => (
                 <>
                   <FaFilePdf className={loading ? "animate-pulse" : ""} />
                   {loading ? "Generating PDF..." : "Download Professional PDF"}

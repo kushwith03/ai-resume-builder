@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text, Link } from "@react-pdf/renderer";
 import { pdfStyles as styles } from "./pdfStyles";
-import { formatUrl, getInferredLabel, normalizeUrl } from "../../utils/resumeHelpers";
+import { formatUrl, normalizeUrl } from "../../utils/resumeHelpers";
 
 const PDFHeader = ({ personalInformation, socialLinks }) => {
   const renderText = (text, fallback = "") => {

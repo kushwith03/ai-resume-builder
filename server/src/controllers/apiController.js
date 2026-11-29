@@ -31,7 +31,7 @@ exports.saveResume = async (req, res) => {
     });
 
     res.status(201).json({ message: "Resume saved successfully", resume: newResume });
-  } catch (error) {
+  } catch (_error) {
     res.status(500).json({ error: "Failed to save resume" });
   }
 };
@@ -40,7 +40,7 @@ exports.getUserResumes = async (req, res) => {
   try {
     const resumes = await Resume.find({ userId: req.user.id }).sort({ createdAt: -1 });
     res.status(200).json({ resumes });
-  } catch (error) {
+  } catch (_error) {
     res.status(500).json({ error: "Failed to fetch resumes" });
   }
 };
@@ -57,7 +57,7 @@ exports.trackAnalytics = async (req, res) => {
     });
 
     res.status(200).json({ message: "Analytics tracked" });
-  } catch (error) {
+  } catch (_error) {
     res.status(500).json({ error: "Failed to track analytics" });
   }
 };

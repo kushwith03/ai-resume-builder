@@ -31,7 +31,7 @@ const labelMap = {
   date: "Date Received"
 };
 
-const FormSection = React.memo(({ title, children, defaultExpanded = true, id }) => {
+const FormSection = React.memo(function FormSection({ title, children, defaultExpanded = true, id }) {
   const [isExpanded, setIsExpanded] = React.useState(defaultExpanded);
 
   return (
@@ -62,7 +62,7 @@ const FormSection = React.memo(({ title, children, defaultExpanded = true, id })
   );
 });
 
-export const RenderFieldArray = React.memo(({ fields, label, name, keys, register, watch, errors, id }) => {
+export const RenderFieldArray = React.memo(function RenderFieldArray({ fields, label, name, keys, register, watch, errors, id }) {
   const allValues = watch(name) || [];
   const lastIndexRef = React.useRef(-1);
   const [confirmDelete, setConfirmDelete] = useState({ isOpen: false, index: null });

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { FaMagic, FaTimes, FaChartBar, FaCheckCircle, FaRocket } from 'react-icons/fa';
+import { FaMagic, FaTimes } from 'react-icons/fa';
 
 const MESSAGES = [
   "Understanding career information",

@@ -47,7 +47,7 @@ const GenerateResume = () => {
   const [jobDescription, setJobDescription] = useState("");
   const [loading, setLoading] = useState(false);
   const [description, setDescription] = useState("");
-  const [currentMetrics, setCurrentMetrics] = useState(performanceTracker.getAverageMetrics());
+  const [, setCurrentMetrics] = useState(performanceTracker.getAverageMetrics());
 
   const debouncedJD = useDebounce(jobDescription, 800);
 

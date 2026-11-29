@@ -21,7 +21,7 @@ export const normalizeUrl = (url) => {
   try {
     new URL(cleanedUrl);
     return cleanedUrl;
-  } catch (e) {
+  } catch (_e) {
     return null;
   }
 };

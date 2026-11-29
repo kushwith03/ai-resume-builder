@@ -41,7 +41,7 @@ exports.register = async (req, res) => {
       token, 
       user: { id: user._id, name: user.name, email: user.email }
     });
-  } catch (error) {
+  } catch (_error) {
     res.status(500).json({ error: 'Internal Server Error' });
   }
 };
@@ -71,7 +71,7 @@ exports.login = async (req, res) => {
       token, 
       user: { id: user._id, name: user.name, email: user.email }
     });
-  } catch (error) {
+  } catch (_error) {
     res.status(500).json({ error: 'Internal Server Error' });
   }
 };
