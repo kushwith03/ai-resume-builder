@@ -1,13 +1,19 @@
 import axios from "axios";
 
-export const baseURL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+const fallbackBaseURL =
+  typeof window !== "undefined" &&
+  window.location.hostname !== "localhost" &&
+  window.location.hostname !== "127.0.0.1"
+    ? "https://instaresume-api-8o52.onrender.com"
+    : "http://localhost:8080";
+
+export const baseURL = import.meta.env.VITE_API_URL || fallbackBaseURL;
 
 export const axiosInstance = axios.create({
     baseURL: baseURL,
-    withCredentials: true, // Enable cookie support
+    withCredentials: true,
 });
 
-// Axios Interceptor for Authorization Header
 axiosInstance.interceptors.request.use((config) => {
     const token = localStorage.getItem("token");
     config.headers = config.headers || {};
@@ -28,7 +34,6 @@ export const generateResume = async (description) => {
 
 export const trackAnalytics = async (action, metadata = {}) => {
     try {
-        // Send metadata directly, rely on backend body parser limits
         const safeMetadata = metadata || {};
         
         await axiosInstance.post("/api/v1/analytics", {

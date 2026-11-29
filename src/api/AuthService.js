@@ -1,6 +1,5 @@
 import axios from "axios";
-
-const baseURL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+import { baseURL } from "./ResumeService";
 
 const api = axios.create({
   baseURL: `${baseURL}/api/v1/auth`,

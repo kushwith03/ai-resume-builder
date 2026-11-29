@@ -15,13 +15,13 @@ app.get('/api/health', (req, res) => {
 
 const allowedOrigins = [
   process.env.ALLOWED_ORIGIN,
+  'https://ai-resume-builder-sigma-jet.vercel.app',
   'http://localhost:5173',
   'http://localhost:3000'
 ].filter(Boolean);
 
 const corsOptions = {
   origin: (origin, callback) => {
-    // Allow requests with no origin (like mobile apps or curl requests)
     if (!origin) return callback(null, true);
     if (allowedOrigins.indexOf(origin) !== -1 || process.env.NODE_ENV !== 'production') {
       callback(null, true);
@@ -39,6 +39,17 @@ app.use(cookieParser());
 
 app.use('/api/v1', apiRoutes);
 app.use('/api/v1/auth', authRoutes);
+
+app.use((req, res) => {
+  res.status(404).json({ error: `Route not found: ${req.method} ${req.originalUrl}` });
+});
+
+app.use((err, _req, res, _next) => {
+  const status = err.type === 'entity.parse.failed' ? 400 : err.status || 500;
+  res.status(status).json({
+    error: err.type === 'entity.parse.failed' ? 'Invalid JSON payload' : err.message || 'Internal Server Error'
+  });
+});
 
 mongoose.connect(process.env.MONGODB_URI, {
   serverSelectionTimeoutMS: 5000,
