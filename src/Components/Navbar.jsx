@@ -28,15 +28,17 @@ function Navbar() {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <div className="sticky top-0 z-[100] w-full border-b border-white/5 bg-base-100/80 backdrop-blur-md">
-      <div className="container mx-auto px-4 md:px-6">
+    <div className="sticky top-0 z-[100] w-full border-b border-white/[0.06] bg-[#0B0C0E]/85 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="navbar h-16 min-h-0 p-0">
           <div className="navbar-start">
             <Link to="/" className="flex items-center gap-2.5 group transition-all">
-              <div className="p-2 bg-primary/10 rounded-xl group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
-                <FaMagic className="text-primary text-lg" />
+              <div className="p-2 bg-emerald-500/10 border border-emerald-500/20 rounded-lg group-hover:bg-emerald-500/20 transition-colors">
+                <FaMagic className="text-emerald-400 text-sm" />
               </div>
-              <span className="text-lg md:text-xl font-black tracking-tight text-white">Insta<span className="text-primary">Resume</span></span>
+              <span className="text-lg font-extrabold tracking-tight text-zinc-100">
+                Insta<span className="font-serif italic font-normal text-emerald-400">Resume</span>
+              </span>
             </Link>
           </div>
 

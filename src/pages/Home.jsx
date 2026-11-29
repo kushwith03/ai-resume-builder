@@ -1,176 +1,296 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaMagic, FaShieldAlt, FaChartLine, FaArrowRight, FaGlobe } from "react-icons/fa";
+import {
+  FaArrowRight,
+  FaCheckCircle,
+  FaFilePdf,
+  FaBolt,
+  FaCode,
+  FaLayerGroup,
+} from "react-icons/fa";
+
+const sampleRoles = [
+  {
+    id: "backend",
+    label: "Backend (Java)",
+    atsScore: 94,
+    keywords: ["Java 17", "Spring Boot", "PostgreSQL", "Redis", "Azure DevOps", "REST APIs"],
+    missing: ["Kubernetes"],
+    headline: "Software Engineer — Digital Banking & Microservices",
+    bullets: [
+      "Engineered 8+ RESTful microservices in Java 17 & Spring Boot for iBanking workflows.",
+      "Remediated 20+ critical CVEs across core dependency trees for 100% compliance.",
+      "Automated Azure DevOps CI/CD pipelines, reducing release failures by ~30%.",
+    ],
+  },
+  {
+    id: "fullstack",
+    label: "Full Stack",
+    atsScore: 91,
+    keywords: ["React.js", "Node.js", "Express", "PostgreSQL", "JWT", "Tailwind CSS"],
+    missing: ["GraphQL"],
+    headline: "Full-Stack Software Engineer — React, Node & PostgreSQL",
+    bullets: [
+      "Shipped 5+ production features using React.js, Node.js/Express & PostgreSQL.",
+      "Sustained sub-30 ms read latency via composite B-tree indexes & cursor pagination.",
+      "Cut static asset latency by 35% using AWS S3, CloudFront & Cloudflare CDN.",
+    ],
+  },
+];
 
 function Home() {
-    return (
-        <div className="flex flex-col min-h-[90vh]">
-            {/* Hero Section */}
-            <div className="relative overflow-hidden pt-20 pb-16 md:pt-32 md:pb-24">
-                {/* Background Accents */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 overflow-hidden">
-                    <div className="absolute top-[-10%] left-[10%] w-[40%] h-[60%] bg-primary/10 blur-[120px] rounded-full animate-pulse"></div>
-                    <div className="absolute bottom-[-10%] right-[10%] w-[30%] h-[50%] bg-secondary/10 blur-[100px] rounded-full"></div>
+  const [activePreset, setActivePreset] = useState(0);
+  const preset = sampleRoles[activePreset];
+
+  return (
+    <div className="flex flex-col min-h-[90vh] bg-[#0B0C0E] bg-grid-subtle">
+      {/* Editorial Hero */}
+      <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 border-b border-white/[0.06]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
+            {/* Left Column: Editorial Headline & CTAs */}
+            <div className="lg:col-span-6 text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#121417] border border-white/[0.08] text-xs font-mono text-zinc-300 mb-6">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>INSTARESUME ENGINE</span>
+                <span className="text-zinc-600">/</span>
+                <span className="text-emerald-400">GEMINI AI + @REACT-PDF</span>
+              </div>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.03em] text-zinc-50 leading-[1.06]">
+                Craft{" "}
+                <span className="font-serif italic font-normal text-emerald-400">
+                  ATS-ready
+                </span>{" "}
+                resumes in{" "}
+                <span className="font-mono text-3xl sm:text-4xl lg:text-5xl text-zinc-200">
+                  &lt;100ms
+                </span>
+              </h1>
+
+              <p className="mt-6 text-base sm:text-lg text-zinc-400 max-w-xl leading-relaxed">
+                A precision resume workspace powered by{" "}
+                <strong className="text-zinc-200 font-semibold">React Hook Form</strong>{" "}
+                debounced state sync,{" "}
+                <strong className="text-zinc-200 font-semibold">Google Gemini AI</strong>{" "}
+                job-description keyword synthesis, and client-side vector PDF export.
+              </p>
+
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <Link
+                  to="/generate-resume"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors shadow-sm group"
+                >
+                  <span>Launch Resume Builder</span>
+                  <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+                </Link>
+
+                <Link
+                  to="/services"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#121417] hover:bg-[#181B20] border border-white/[0.08] text-zinc-200 text-sm font-semibold transition-colors"
+                >
+                  <span>Explore Architecture</span>
+                </Link>
+              </div>
+
+              {/* Grounded Telemetry Row */}
+              <div className="mt-10 pt-6 border-t border-white/[0.06] grid grid-cols-3 gap-4 max-w-md tabular-nums">
+                <div>
+                  <p className="text-xl font-bold font-mono text-zinc-100">&lt;100ms</p>
+                  <p className="text-[11px] font-mono text-zinc-500 mt-0.5">Live Preview Sync</p>
+                </div>
+                <div>
+                  <p className="text-xl font-bold font-mono text-emerald-400">50+</p>
+                  <p className="text-[11px] font-mono text-zinc-500 mt-0.5">Peer Applicants</p>
+                </div>
+                <div>
+                  <p className="text-xl font-bold font-mono text-amber-400">Vector</p>
+                  <p className="text-[11px] font-mono text-zinc-500 mt-0.5">Client PDF Export</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Interactive Real Resume & ATS Workbench */}
+            <div className="mt-12 lg:mt-0 lg:col-span-6">
+              <div className="rounded-2xl bg-[#121417] border border-white/[0.08] shadow-2xl overflow-hidden">
+                {/* Workbench Header */}
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-[#181B20] border-b border-white/[0.06]">
+                  <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    <span className="font-semibold tracking-wider uppercase">
+                      LIVE WORKBENCH
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1 bg-[#0B0C0E] p-0.5 rounded-lg border border-white/[0.06] text-[11px] font-mono">
+                    {sampleRoles.map((role, idx) => (
+                      <button
+                        key={role.id}
+                        type="button"
+                        onClick={() => setActivePreset(idx)}
+                        className={`px-2.5 py-1 rounded-md transition-colors ${
+                          activePreset === idx
+                            ? "bg-[#181B20] text-zinc-100 font-semibold"
+                            : "text-zinc-500 hover:text-zinc-300"
+                        }`}
+                      >
+                        {role.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="container mx-auto px-6 text-center">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-8 animate-fadeIn">
-                        <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                {/* Split Pane: ATS Keyword Analysis + Real A4 Resume Sheet */}
+                <div className="grid grid-cols-1 sm:grid-cols-12">
+                  {/* Left: JD Keyword Match Panel */}
+                  <div className="sm:col-span-5 p-4 border-b sm:border-b-0 sm:border-r border-white/[0.06] space-y-4">
+                    <div className="p-3 rounded-xl bg-[#0B0C0E] border border-white/[0.06]">
+                      <div className="flex items-center justify-between text-xs font-mono">
+                        <span className="text-zinc-400">ATS Match</span>
+                        <span className="text-emerald-400 font-bold">
+                          {preset.atsScore}%
                         </span>
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Powered by Gemini AI v1.5</span>
+                      </div>
+                      <div className="mt-2 h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-emerald-500 rounded-full transition-all duration-300"
+                          style={{ width: `${preset.atsScore}%` }}
+                        />
+                      </div>
                     </div>
-                    
-                    <h1 className="text-5xl md:text-7xl font-black tracking-tight text-white mb-6 leading-tight">
-                        Smart resumes <br /> powered by <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Gemini AI.</span>
-                    </h1>
-                    
-                    <p className="max-w-2xl mx-auto text-lg md:text-xl text-slate-400 mb-10 leading-relaxed">
-                        A personal experiment in building the document architect of the future. 
-                        InstaResume uses AI to transform your career story into high-performance, ATS-optimized resumes.
-                    </p>
-                    
-                    <div className="flex flex-col sm:flex-row justify-center gap-4 animate-fadeIn">
-                        <Link to="/generate-resume" className="btn btn-primary btn-lg px-10 rounded-full font-bold shadow-xl shadow-primary/20 group transition-all duration-300 hover:scale-105">
-                            Launch Builder
-                            <FaArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-                        </Link>
-                        <div className="flex flex-col gap-2">
-                            <Link to="/about" className="btn btn-ghost btn-lg px-10 rounded-full font-bold text-slate-300 hover:bg-white/5 transition-all">
-                                Project Story
-                            </Link>
-                            <a href="https://rkhushwith-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 hover:text-primary transition-colors flex items-center justify-center gap-1.5">
-                                Explore Portfolio <FaGlobe className="text-[8px]" />
-                            </a>
-                        </div>
-                    </div>
-                    
-                    {/* Hero Image Mockup Area */}
-                    <div className="mt-20 relative max-w-6xl mx-auto group">
-                        <div className="absolute -inset-1 bg-gradient-to-r from-primary/30 to-secondary/30 blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-700 rounded-[2rem]"></div>
-                        <div className="relative bg-[#0b1120] border border-white/10 rounded-2xl shadow-2xl overflow-hidden aspect-[16/10] md:aspect-[21/10] flex flex-col">
-                            {/* Mock Browser Header */}
-                            <div className="flex items-center justify-between px-4 py-3 bg-white/5 border-b border-white/5">
-                                <div className="flex gap-1.5">
-                                    <div className="w-2.5 h-2.5 rounded-full bg-error/40"></div>
-                                    <div className="w-2.5 h-2.5 rounded-full bg-warning/40"></div>
-                                    <div className="w-2.5 h-2.5 rounded-full bg-success/40"></div>
-                                </div>
-                                <div className="bg-white/5 px-3 py-1 rounded-md text-[10px] text-slate-500 font-mono tracking-tight border border-white/5">
-                                    instaresume.app/editor
-                                </div>
-                                <div className="hidden sm:block">
-                                    <span className="text-[9px] font-black uppercase tracking-widest text-slate-600 border border-white/10 px-2 py-0.5 rounded">Portfolio Project Showcase</span>
-                                </div>
-                            </div>
-                            
-                            {/* Mock UI Content */}
-                            <div className="flex-1 flex overflow-hidden">
-                                {/* Mock Sidebar */}
-                                <div className="w-48 border-r border-white/5 bg-white/[0.02] hidden md:flex flex-col p-4 gap-4">
-                                    {[1, 2, 3, 4].map(i => (
-                                        <div key={i} className={`h-8 rounded-lg ${i === 1 ? 'bg-primary/20 border border-primary/20' : 'bg-white/5 border border-white/5'} flex items-center px-3 gap-2`}>
-                                            <div className={`w-2 h-2 rounded-full ${i === 1 ? 'bg-primary' : 'bg-slate-700'}`}></div>
-                                            <div className={`h-1.5 rounded-full ${i === 1 ? 'bg-primary/40 w-16' : 'bg-slate-700 w-20'}`}></div>
-                                        </div>
-                                    ))}
-                                </div>
 
-                                {/* Mock Editor */}
-                                <div className="flex-1 p-6 flex flex-col gap-6 bg-white/[0.01]">
-                                    <div className="space-y-3">
-                                        <div className="h-2 w-24 bg-primary/40 rounded-full"></div>
-                                        <div className="h-10 w-full bg-white/5 border border-white/10 rounded-xl"></div>
-                                    </div>
-                                    <div className="space-y-3">
-                                        <div className="h-2 w-32 bg-slate-700 rounded-full"></div>
-                                        <div className="h-32 w-full bg-white/5 border border-white/10 rounded-xl relative overflow-hidden p-4">
-                                            <div className="space-y-2">
-                                                <div className="h-1.5 w-full bg-slate-800 rounded-full animate-pulse"></div>
-                                                <div className="h-1.5 w-4/5 bg-slate-800 rounded-full animate-pulse delay-75"></div>
-                                                <div className="h-1.5 w-5/6 bg-slate-800 rounded-full animate-pulse delay-150"></div>
-                                                <div className="h-1.5 w-2/3 bg-slate-800 rounded-full animate-pulse delay-300"></div>
-                                            </div>
-                                            <div className="absolute bottom-4 right-4 h-8 w-24 bg-primary/20 border border-primary/30 rounded-lg flex items-center justify-center">
-                                                <FaMagic className="text-primary text-[10px] mr-2" />
-                                                <div className="h-1 w-10 bg-primary/40 rounded-full"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="mt-auto flex justify-between items-center">
-                                        <div className="h-2 w-20 bg-slate-700 rounded-full"></div>
-                                        <div className="h-8 w-24 bg-primary rounded-lg shadow-lg shadow-primary/20"></div>
-                                    </div>
-                                </div>
-
-                                {/* Mock Resume Preview */}
-                                <div className="flex-1 bg-white p-6 hidden sm:block overflow-hidden">
-                                    <div className="max-w-[180px] mx-auto space-y-4">
-                                        <div className="text-center space-y-1.5">
-                                            <div className="h-3 w-32 bg-slate-900 rounded-full mx-auto"></div>
-                                            <div className="h-1.5 w-24 bg-slate-400 rounded-full mx-auto"></div>
-                                        </div>
-                                        <div className="flex justify-center gap-2">
-                                            <div className="h-1 w-10 bg-slate-300 rounded-full"></div>
-                                            <div className="h-1 w-10 bg-slate-300 rounded-full"></div>
-                                            <div className="h-1 w-10 bg-slate-300 rounded-full"></div>
-                                        </div>
-                                        <div className="space-y-2 pt-4">
-                                            <div className="h-1.5 w-12 bg-slate-900 rounded-full"></div>
-                                            <div className="h-1 w-full bg-slate-200 rounded-full"></div>
-                                            <div className="h-1 w-full bg-slate-200 rounded-full"></div>
-                                            <div className="h-1 w-5/6 bg-slate-200 rounded-full"></div>
-                                        </div>
-                                        <div className="space-y-2 pt-4">
-                                            <div className="h-1.5 w-16 bg-slate-900 rounded-full"></div>
-                                            <div className="h-1 w-full bg-slate-200 rounded-full"></div>
-                                            <div className="h-1 w-full bg-slate-200 rounded-full"></div>
-                                            <div className="h-1 w-4/5 bg-slate-200 rounded-full"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <div>
+                      <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-2">
+                        Matched JD Keywords
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {preset.keywords.map((kw) => (
+                          <span
+                            key={kw}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-300"
+                          >
+                            <FaCheckCircle className="text-[8px]" /> {kw}
+                          </span>
+                        ))}
+                      </div>
                     </div>
+
+                    <div>
+                      <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1.5">
+                        Gap Suggested
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {preset.missing.map((kw) => (
+                          <span
+                            key={kw}
+                            className="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-[10px] font-mono text-amber-300"
+                          >
+                            + {kw}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right: Real Crisp A4 Paper Sheet */}
+                  <div className="sm:col-span-7 p-4 bg-[#0B0C0E]/60 flex items-center justify-center">
+                    <div className="w-full bg-[#FDFCF9] text-stone-900 rounded-lg p-4 shadow-lg border border-stone-200 text-left space-y-2.5">
+                      <div className="border-b border-stone-300 pb-2">
+                        <p className="text-sm font-extrabold tracking-tight text-stone-900">
+                          R Khushwith Kumar
+                        </p>
+                        <p className="text-[10px] font-mono text-emerald-700 mt-0.5">
+                          {preset.headline}
+                        </p>
+                        <p className="text-[9px] text-stone-500 mt-0.5">
+                          Bengaluru &bull; kushwith03@gmail.com &bull; 277+ LeetCode
+                        </p>
+                      </div>
+
+                      <div>
+                        <p className="text-[9px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                          Experience Highlights
+                        </p>
+                        <ul className="space-y-1 text-[9.5px] text-stone-700 leading-snug list-disc pl-3.5">
+                          {preset.bullets.map((b) => (
+                            <li key={b}>{b}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="pt-1.5 border-t border-stone-200 flex items-center justify-between text-[9px] font-mono text-stone-500">
+                        <span>A4 Vector PDF</span>
+                        <span className="text-emerald-700 font-semibold">@react-pdf/renderer</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
+              </div>
             </div>
-
-            {/* Features Section */}
-            <div className="py-20 bg-white/5">
-                <div className="container mx-auto px-6">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-                        <div className="p-8 rounded-3xl bg-base-100 border border-white/5 hover:border-primary/20 transition-all group">
-                            <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                                <FaMagic className="text-primary text-xl" />
-                            </div>
-                            <h3 className="text-xl font-bold text-white mb-4">AI Intelligence</h3>
-                            <p className="text-slate-400 leading-relaxed">
-                                Our advanced AI analyzes your career path and generates professional summaries and bullet points that shine.
-                            </p>
-                        </div>
-                        
-                        <div className="p-8 rounded-3xl bg-base-100 border border-white/5 hover:border-primary/20 transition-all group">
-                            <div className="w-12 h-12 bg-success/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-success/20 transition-colors">
-                                <FaShieldAlt className="text-success text-xl" />
-                            </div>
-                            <h3 className="text-xl font-bold text-white mb-4">ATS Optimized</h3>
-                            <p className="text-slate-400 leading-relaxed">
-                                Guaranteed to pass through Applicant Tracking Systems with clean formatting and keyword-rich content.
-                            </p>
-                        </div>
-                        
-                        <div className="p-8 rounded-3xl bg-base-100 border border-white/5 hover:border-primary/20 transition-all group">
-                            <div className="w-12 h-12 bg-warning/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-warning/20 transition-colors">
-                                <FaChartLine className="text-warning text-xl" />
-                            </div>
-                            <h3 className="text-xl font-bold text-white mb-4">Live Analytics</h3>
-                            <p className="text-slate-400 leading-relaxed">
-                                Real-time feedback on your resume&apos;s impact and matching score for specific job descriptions.
-                            </p>                        </div>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
-    );
+      </section>
+
+      {/* 3-Column Engineering Bento */}
+      <section className="py-20 bg-[#0E1013]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3 mb-10">
+            <span className="text-xs font-mono font-semibold uppercase tracking-widest text-emerald-400">
+              System Architecture
+            </span>
+            <div className="h-px flex-1 bg-white/[0.08]" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 rounded-2xl bg-[#121417] border border-white/[0.08] hover:border-emerald-500/40 transition-colors">
+              <div className="p-2.5 w-fit rounded-lg bg-[#181B20] border border-white/[0.06] text-emerald-400 mb-4">
+                <FaBolt className="text-base" />
+              </div>
+              <h2 className="text-lg font-bold text-zinc-100">
+                Debounced Form Engine
+              </h2>
+              <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+                React Hook Form field arrays paired with debounced state sync keep live preview updates under 100 ms even on multi-section resumes.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-[#121417] border border-white/[0.08] hover:border-emerald-500/40 transition-colors">
+              <div className="p-2.5 w-fit rounded-lg bg-[#181B20] border border-white/[0.06] text-amber-400 mb-4">
+                <FaCode className="text-base" />
+              </div>
+              <h2 className="text-lg font-bold text-zinc-100">
+                Gemini JD Synthesis
+              </h2>
+              <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+                Real-time job description keyword gap scoring and structured JSON generation via Google Gemini AI with retry &amp; fallback handling.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-[#121417] border border-white/[0.08] hover:border-emerald-500/40 transition-colors">
+              <div className="p-2.5 w-fit rounded-lg bg-[#181B20] border border-white/[0.06] text-emerald-400 mb-4">
+                <FaLayerGroup className="text-base" />
+              </div>
+              <h2 className="text-lg font-bold text-zinc-100">
+                Client-Side Vector PDF
+              </h2>
+              <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+                Zero-server-overhead A4 vector PDFs rendered directly in the browser with <code className="font-mono text-xs text-emerald-300">@react-pdf/renderer</code>.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <Link
+              to="/generate-resume"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 hover:text-emerald-300 transition-colors"
+            >
+              <FaFilePdf /> Start Building Your Resume <FaArrowRight />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }
+
 export default Home;

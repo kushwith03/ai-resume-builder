@@ -2,27 +2,32 @@
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
+    },
   },
   plugins: [require("daisyui")],
   daisyui: {
     themes: [
       {
         saasdim: {
-          "primary": "#8b5cf6",
-          "secondary": "#a78bfa",
-          "accent": "#c4b5fd",
-          "neutral": "#1f2937",
-          "base-100": "#0f172a", // Deep slate background
-          "base-200": "#1e293b", // Lighter slate for cards
-          "base-300": "#334155", // Hover states/borders
-          "info": "#3abff8",
-          "success": "#36d399",
-          "warning": "#fbbd23",
-          "error": "#f87272",
+          "primary": "#10b981",
+          "secondary": "#34d399",
+          "accent": "#f59e0b",
+          "neutral": "#181b20",
+          "base-100": "#0b0c0e",
+          "base-200": "#121417",
+          "base-300": "#181b20",
+          "info": "#38bdf8",
+          "success": "#10b981",
+          "warning": "#f59e0b",
+          "error": "#ef4444",
         },
       },
-      "light",
       "dark",
     ],
   },
